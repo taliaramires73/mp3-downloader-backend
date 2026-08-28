@@ -1,0 +1,9 @@
+name: mp3-downloader-api
+description: API de download de MP3
+services:
+  - name: mp3-downloader-api
+    build:
+      builder: NIXPACKS
+      buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthcheckPath: /ping

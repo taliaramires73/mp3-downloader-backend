@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: mp3-downloader-api
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1"
+    healthCheckPath: /ping
+    envVars:
+      - key: TEMP_DIR
+        value: /tmp
