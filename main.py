@@ -51,6 +51,14 @@ def _download_audio(url: str, want_playlist: bool, max_items: Optional[int] = No
         "restrictfilenames": False,
         "nooverwrites": True,
         "ignoreerrors": True,  # pula itens com erro em vez de abortar a playlist
+        # Tenta contornar o bloqueio de "bot" que hits de datacenter (Render)
+        # sofrem do YouTube, testando varios clientes de player.
+        "extractor_args": {
+            "youtube": {
+                "player_client": ["android", "web_embedded", "tv", "web_safari"],
+            }
+        },
+        "retries": 3,
     }
 
     if max_items and want_playlist:
@@ -101,6 +109,11 @@ def get_info(url: str = Query(..., description="URL do vídeo/playlist")):
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
+        "extractor_args": {
+            "youtube": {
+                "player_client": ["android", "web_embedded", "tv", "web_safari"],
+            }
+        },
     }
     if COOKIE_FILE and os.path.isfile(COOKIE_FILE):
         opts["cookiefile"] = COOKIE_FILE
